@@ -1,0 +1,560 @@
+{
+  "rules": {
+    "graceSeconds": 3,
+    "starThresholds": [
+      0.4,
+      0.65,
+      0.85
+    ],
+    "stopNames": [
+      "Flat",
+      "Roll",
+      "Climb",
+      "Wall"
+    ],
+    "bikeMode": "studio",
+    "pledgeMinutes": 20,
+    "seasonTarget": 24,
+    "frostPassLimit": 3
+  },
+  "classes": [
+    {
+      "id": "3F045B0B-1707-57F7-B8FB-57C23418F904",
+      "title": "Easy Roll",
+      "line": "warmup",
+      "note": "Long blocks and a wide band. Find the rhythm before anything asks for more.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "A3F8B27C-44AC-559C-A89A-AAA6243567BD",
+          "name": "Spin up",
+          "targetRpm": 70,
+          "bandLow": 62,
+          "bandHigh": 78,
+          "durationSec": 60,
+          "isHill": false
+        },
+        {
+          "id": "99D42C0F-C7BB-5242-971F-BC97E35C5276",
+          "name": "Settle",
+          "targetRpm": 75,
+          "bandLow": 66,
+          "bandHigh": 84,
+          "durationSec": 90,
+          "isHill": false
+        },
+        {
+          "id": "6239308B-CD57-5F28-BDD7-D8509D2B33A0",
+          "name": "Roll",
+          "targetRpm": 80,
+          "bandLow": 70,
+          "bandHigh": 90,
+          "durationSec": 90,
+          "isHill": false
+        },
+        {
+          "id": "6EFC5DE4-BF52-56C9-ACA2-3791928EB478",
+          "name": "Ease",
+          "targetRpm": 72,
+          "bandLow": 64,
+          "bandHigh": 80,
+          "durationSec": 60,
+          "isHill": false
+        }
+      ]
+    },
+    {
+      "id": "0475B4E5-860F-58F3-ABFD-FDD7C26DF8F3",
+      "title": "Night Warm",
+      "line": "warmup",
+      "note": "Shorter blocks with a slightly tighter band. Warm legs, steady breath.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "AF433A35-785A-543C-AAFE-3F880B20CBF7",
+          "name": "Wake",
+          "targetRpm": 75,
+          "bandLow": 68,
+          "bandHigh": 82,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "BD03AF2B-856D-55CD-BF0C-11B39A9C6066",
+          "name": "Lift",
+          "targetRpm": 82,
+          "bandLow": 75,
+          "bandHigh": 89,
+          "durationSec": 60,
+          "isHill": false
+        },
+        {
+          "id": "E1461687-ED15-5C5E-B84A-E3C49B7C386F",
+          "name": "Brisk",
+          "targetRpm": 88,
+          "bandLow": 81,
+          "bandHigh": 95,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "997B1537-8E94-5F97-A31E-3822D583D645",
+          "name": "Level",
+          "targetRpm": 80,
+          "bandLow": 73,
+          "bandHigh": 87,
+          "durationSec": 60,
+          "isHill": false
+        },
+        {
+          "id": "EC98D738-7C9A-5DE4-A215-1EA6BF61A3A6",
+          "name": "Soft",
+          "targetRpm": 74,
+          "bandLow": 67,
+          "bandHigh": 81,
+          "durationSec": 45,
+          "isHill": false
+        }
+      ]
+    },
+    {
+      "id": "0B5975BB-AEC0-5A67-BB7D-554E0DB46A6A",
+      "title": "Studio Loop",
+      "line": "main",
+      "note": "Even work with one gentle climb in the middle of the set.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "43BD8795-C647-5DAF-AAEA-3A6079CEBE0A",
+          "name": "Spin up",
+          "targetRpm": 80,
+          "bandLow": 72,
+          "bandHigh": 88,
+          "durationSec": 60,
+          "isHill": false
+        },
+        {
+          "id": "06FBF357-1C28-575C-9445-951464657002",
+          "name": "Cruise",
+          "targetRpm": 88,
+          "bandLow": 80,
+          "bandHigh": 96,
+          "durationSec": 120,
+          "isHill": false
+        },
+        {
+          "id": "68B23DBF-3133-5424-AA6A-450FADCA3280",
+          "name": "Climb",
+          "targetRpm": 70,
+          "bandLow": 64,
+          "bandHigh": 76,
+          "durationSec": 90,
+          "isHill": true
+        },
+        {
+          "id": "B8D2520F-53A2-5A59-9E2E-97E002736034",
+          "name": "Cruise",
+          "targetRpm": 90,
+          "bandLow": 82,
+          "bandHigh": 98,
+          "durationSec": 120,
+          "isHill": false
+        },
+        {
+          "id": "4BE62920-00DD-5248-B05F-6E690FAD8786",
+          "name": "Level",
+          "targetRpm": 82,
+          "bandLow": 74,
+          "bandHigh": 90,
+          "durationSec": 90,
+          "isHill": false
+        },
+        {
+          "id": "4A50DBEB-18CB-50A2-9E9E-C18168F1876B",
+          "name": "Spin out",
+          "targetRpm": 75,
+          "bandLow": 68,
+          "bandHigh": 82,
+          "durationSec": 60,
+          "isHill": false
+        }
+      ]
+    },
+    {
+      "id": "B3466845-7CEE-5CE9-BC5A-655D8D397846",
+      "title": "Zone Ride",
+      "line": "main",
+      "note": "The target moves every 45 seconds and the band is narrow. Stay awake on the bars.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "86F7C987-214C-53F7-9E81-FCD4BBFE21EC",
+          "name": "Shift 1",
+          "targetRpm": 78,
+          "bandLow": 72,
+          "bandHigh": 84,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "31E3BE09-4303-5F74-A196-6380D939C8E7",
+          "name": "Shift 2",
+          "targetRpm": 92,
+          "bandLow": 86,
+          "bandHigh": 98,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "A1D184CD-2278-5E63-A733-D7EA69D7096B",
+          "name": "Shift 3",
+          "targetRpm": 84,
+          "bandLow": 78,
+          "bandHigh": 90,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "8E1178D6-0360-5A0C-9CAC-9FF179933BE0",
+          "name": "Shift 4",
+          "targetRpm": 98,
+          "bandLow": 92,
+          "bandHigh": 104,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "C72EDCC5-06BA-5657-B410-D17A367F6023",
+          "name": "Shift 5",
+          "targetRpm": 80,
+          "bandLow": 74,
+          "bandHigh": 86,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "A89F8243-34E3-5E63-A8D6-1C11B7C49CD4",
+          "name": "Shift 6",
+          "targetRpm": 94,
+          "bandLow": 88,
+          "bandHigh": 100,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "CABDDEFD-A584-57B0-A5B9-F4A64C0A0EAE",
+          "name": "Shift 7",
+          "targetRpm": 86,
+          "bandLow": 80,
+          "bandHigh": 92,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "D6F5BCF6-515E-59C4-9AF0-E77BD254DC2B",
+          "name": "Shift 8",
+          "targetRpm": 76,
+          "bandLow": 70,
+          "bandHigh": 82,
+          "durationSec": 45,
+          "isHill": false
+        }
+      ]
+    },
+    {
+      "id": "E584EF33-ABF4-55E8-8ED9-4E19258A602A",
+      "title": "Pedal Rush",
+      "line": "main",
+      "note": "Thirty second sprints with thirty second recoveries. Short, sharp, honest.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "D6952FE8-962A-5EE9-8306-E6E9CF3FA8D9",
+          "name": "Sprint",
+          "targetRpm": 104,
+          "bandLow": 98,
+          "bandHigh": 110,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "D83267B6-751A-51CC-9ED1-7A41D03757CB",
+          "name": "Recover",
+          "targetRpm": 78,
+          "bandLow": 72,
+          "bandHigh": 84,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "631F22C6-165F-56B3-BD86-2F3E113D2A92",
+          "name": "Sprint",
+          "targetRpm": 104,
+          "bandLow": 98,
+          "bandHigh": 110,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "53E4FC60-8C70-5C5B-82D0-4D30A4489671",
+          "name": "Recover",
+          "targetRpm": 78,
+          "bandLow": 72,
+          "bandHigh": 84,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "3500C601-6D01-5A8E-AF44-5E0D7028D70F",
+          "name": "Sprint",
+          "targetRpm": 106,
+          "bandLow": 100,
+          "bandHigh": 112,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "302D7F3B-453F-5E70-B410-F92BE7925723",
+          "name": "Recover",
+          "targetRpm": 78,
+          "bandLow": 72,
+          "bandHigh": 84,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "EC79F71A-8347-5F73-B513-3C05C2F071DC",
+          "name": "Sprint",
+          "targetRpm": 106,
+          "bandLow": 100,
+          "bandHigh": 112,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "D21D831F-2004-5F6E-82EC-4C7B1B46F124",
+          "name": "Recover",
+          "targetRpm": 78,
+          "bandLow": 72,
+          "bandHigh": 84,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "07BBA4F5-B4E3-5123-B2F5-54E6E1D3543C",
+          "name": "Sprint",
+          "targetRpm": 108,
+          "bandLow": 102,
+          "bandHigh": 114,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "F5E483FF-7CFC-5FFF-BB74-45609C72DA4F",
+          "name": "Cool down",
+          "targetRpm": 72,
+          "bandLow": 64,
+          "bandHigh": 80,
+          "durationSec": 60,
+          "isHill": false
+        }
+      ]
+    },
+    {
+      "id": "EA0D8508-E446-5CB5-AA2D-8C396E6314AA",
+      "title": "Twin Hill",
+      "line": "main",
+      "note": "Two hills back to back, then a fast drop. Heavy legs are part of the plan.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "8B4F4257-857B-5C43-A58C-4FB47AE36BA8",
+          "name": "Spin up",
+          "targetRpm": 82,
+          "bandLow": 74,
+          "bandHigh": 90,
+          "durationSec": 60,
+          "isHill": false
+        },
+        {
+          "id": "7433B9DC-4D1F-5325-A017-BEBD3EC8FFE4",
+          "name": "Hill one",
+          "targetRpm": 66,
+          "bandLow": 60,
+          "bandHigh": 72,
+          "durationSec": 90,
+          "isHill": true
+        },
+        {
+          "id": "9256F627-3BB4-5733-BE3C-3224325FD61C",
+          "name": "Hill two",
+          "targetRpm": 62,
+          "bandLow": 56,
+          "bandHigh": 68,
+          "durationSec": 90,
+          "isHill": true
+        },
+        {
+          "id": "C61C3B0C-7462-5F41-9892-DB378D9AA35D",
+          "name": "Drop",
+          "targetRpm": 96,
+          "bandLow": 88,
+          "bandHigh": 104,
+          "durationSec": 45,
+          "isHill": false
+        },
+        {
+          "id": "76E6B3CE-8A96-55EB-9F73-1DFE276AF5D4",
+          "name": "Spin out",
+          "targetRpm": 80,
+          "bandLow": 72,
+          "bandHigh": 88,
+          "durationSec": 60,
+          "isHill": false
+        }
+      ]
+    },
+    {
+      "id": "9205BE37-ABD4-532B-B94B-5A6A292256D8",
+      "title": "Last Lap",
+      "line": "finish",
+      "note": "Short blocks and a target that jumps around. Finish the night with sparks.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "9A3D1EFF-49CB-5C13-9A75-71C7A3C5E8F1",
+          "name": "Jump 1",
+          "targetRpm": 90,
+          "bandLow": 85,
+          "bandHigh": 95,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "47E17724-5AA3-5150-8CAA-046CF54AB0FC",
+          "name": "Jump 2",
+          "targetRpm": 100,
+          "bandLow": 95,
+          "bandHigh": 105,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "C5CA63AC-666C-518D-8008-6F781546B940",
+          "name": "Jump 3",
+          "targetRpm": 84,
+          "bandLow": 79,
+          "bandHigh": 89,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "166BFB0C-218E-54A6-BD22-2D2A40F72272",
+          "name": "Jump 4",
+          "targetRpm": 106,
+          "bandLow": 101,
+          "bandHigh": 111,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "A3034CD6-8927-54F0-9A48-F05415767622",
+          "name": "Jump 5",
+          "targetRpm": 88,
+          "bandLow": 83,
+          "bandHigh": 93,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "D56C7559-CA56-505C-B9FE-8ABFC0466809",
+          "name": "Jump 6",
+          "targetRpm": 96,
+          "bandLow": 91,
+          "bandHigh": 101,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "1BE7A74F-1DCB-5E0B-BC0F-0FCCC1DD3ABF",
+          "name": "Cool down",
+          "targetRpm": 72,
+          "bandLow": 64,
+          "bandHigh": 80,
+          "durationSec": 45,
+          "isHill": false
+        }
+      ]
+    },
+    {
+      "id": "C577CFFD-8C44-56DB-A08E-8E39B5D269A2",
+      "title": "Midnight Hold",
+      "line": "finish",
+      "note": "A narrow band held for a long time. Quiet focus until the clock runs out.",
+      "isBundled": true,
+      "isFavorite": false,
+      "isArchived": false,
+      "blocks": [
+        {
+          "id": "9C00172E-5F7A-5053-A1E4-5AAFBB8F4FCA",
+          "name": "Settle",
+          "targetRpm": 80,
+          "bandLow": 74,
+          "bandHigh": 86,
+          "durationSec": 30,
+          "isHill": false
+        },
+        {
+          "id": "AF70E007-5359-5D25-B4CE-C1EE146D9DC0",
+          "name": "Hold",
+          "targetRpm": 86,
+          "bandLow": 83,
+          "bandHigh": 89,
+          "durationSec": 180,
+          "isHill": false
+        },
+        {
+          "id": "D8B18E2D-0026-5F74-9262-BCED4B811C38",
+          "name": "Breathe",
+          "targetRpm": 78,
+          "bandLow": 73,
+          "bandHigh": 83,
+          "durationSec": 60,
+          "isHill": false
+        },
+        {
+          "id": "12EB56FB-3419-53E0-9362-54742F5F82C2",
+          "name": "Hold",
+          "targetRpm": 90,
+          "bandLow": 87,
+          "bandHigh": 93,
+          "durationSec": 120,
+          "isHill": false
+        },
+        {
+          "id": "15C71DB1-84FA-558D-B9A5-D2FE64800A06",
+          "name": "Cool down",
+          "targetRpm": 70,
+          "bandLow": 64,
+          "bandHigh": 76,
+          "durationSec": 60,
+          "isHill": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "images": [
+    {
+      "filename": "BackgroundRoster.jpg",
+      "idiom": "universal",
+      "scale": "1x"
+    },
+    {
+      "filename": "BackgroundRoster@2x.jpg",
+      "idiom": "universal",
+      "scale": "2x"
+    },
+    {
+      "filename": "BackgroundRoster@3x.jpg",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
