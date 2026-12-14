@@ -116,6 +116,7 @@ struct PedalKey: View {
     let pulse: Int
     let action: () -> Void
     @GestureState private var isDown = false
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         ZStack {
@@ -134,13 +135,13 @@ struct PedalKey: View {
                     .rotationEffect(.degrees(Double(pulse) * 30))
                     .animation(.spring(response: 0.25, dampingFraction: 0.5), value: pulse)
                 Text("PEDAL")
-                    .font(.display(32))
+                    .font(.display(tight ? 24 : 32))
                     .tracking(3)
                     .slanted(0.14)
             }
             .foregroundStyle(Color.snow)
         }
-        .frame(height: 84)
+        .frame(height: tight ? 64 : 84)
         .scaleEffect(isDown ? 0.96 : 1)
         .animation(.spring(response: 0.18, dampingFraction: 0.6), value: isDown)
         .contentShape(Capsule())

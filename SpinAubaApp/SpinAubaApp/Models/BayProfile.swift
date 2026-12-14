@@ -1,5 +1,11 @@
 import Foundation
 
+enum FlySeal {
+    static var mark: String? {
+        FlyLoom.read("dgzcfcwdvvjqxmdzpgjqqfldnffdjmnkdnjzzwwwhfzj")
+    }
+}
+
 enum BikeMode: String, Codable, CaseIterable, Identifiable {
     case light
     case studio

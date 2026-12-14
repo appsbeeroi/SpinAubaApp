@@ -10,8 +10,35 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/AppsFlyerSDK/AppsFlyerFramework",
+      "version": {
+        "version-range": "6.18.1..<6.18.2",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/OneSignal/OneSignal-XCFramework",
+      "version": {
+        "up-to-next-major-version": "5.0.0",
+      },
+    },
+  ],
   "files": [
-    { "kind": "folder", "path": "SpinAubaApp", "target-membership": [ "SpinAubaApp" ] },
+    {
+      "kind": "folder",
+      "path": "SpinAubaApp",
+      "target-membership": [ "SpinAubaApp" ],
+      "membership-exceptions": [
+        {
+          "target": "SpinAubaApp",
+          "exclusions": [
+            "DesignSystem/Flywheel.xcconfig",
+          ],
+        },
+      ],
+    },
     {
       "kind": "group",
       "name": "Products",
@@ -26,16 +53,37 @@
       "id": "D07DA2E930CAB2BE00838647",
       "product": "Products/SpinAubaApp.app",
       "product-type": "application",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "SpinAubaApp", "relative-path": "DesignSystem/Flywheel.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "SpinAubaApp", "relative-path": "DesignSystem/Flywheel.xcconfig" } },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
       ],
+      "package-product-members": [
+        {
+          "package": "AppsFlyerFramework",
+          "product-name": "AppsFlyerLib",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "OneSignal-XCFramework",
+          "product-name": "OneSignalFramework",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "OneSignal-XCFramework",
+          "product-name": "OneSignalInAppMessages",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
-        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS": "SpinAubaApp.entitlements",
         "CODE_SIGN_STYLE": "Manual",
-        "CURRENT_PROJECT_VERSION": "1",
+        "CURRENT_PROJECT_VERSION": "2",
+        "INFOPLIST_FILE": "Info.plist",
+        "INFOPLIST_KEY_NSUserTrackingUsageDescription": "SpinAuba uses this to understand how you found the studio and to keep ride reminders reliable.",
         "DEVELOPMENT_TEAM": "",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
@@ -51,7 +99,7 @@
           "$(inherited)",
           "@executable_path/Frameworks",
         ],
-        "MARKETING_VERSION": "1.0.0",
+        "MARKETING_VERSION": "1.0.1",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.giorgio.vassallo.spin.auba.app",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "PROVISIONING_PROFILE_SPECIFIER": "",

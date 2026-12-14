@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FloorView: View {
     @ObservedObject var viewModel: FloorViewModel
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         VStack(spacing: 0) {
@@ -60,7 +61,7 @@ struct FloorView: View {
     }
 
     private var content: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: tight ? 12 : 18) {
             Text(viewModel.subtitle)
                 .font(.studio(16, .semibold))
                 .foregroundStyle(Color.mist)
@@ -137,7 +138,7 @@ struct FloorView: View {
                     Spacer(minLength: 8)
                     StarRow(stars: viewModel.classStars, size: 20)
                 }
-                BlockRibbon(blocks: viewModel.classBlocks, height: 72)
+                BlockRibbon(blocks: viewModel.classBlocks, height: tight ? 44 : 72)
                 HStack {
                     Text(viewModel.classMeta)
                         .font(.studio(15, .semibold))
@@ -165,11 +166,11 @@ struct FloorView: View {
             PledgeArc(fraction: viewModel.pledgeFraction, progress: viewModel.pledgeProgress, tint: viewModel.lightTint) { fraction in
                 viewModel.setPledge(fraction: fraction)
             }
-            .frame(height: 190)
+            .frame(height: tight ? 96 : 190)
             .overlay {
                 VStack(spacing: 0) {
                     Text("\(viewModel.pledgeMinutes)")
-                        .font(.display(64))
+                        .font(.display(tight ? 46 : 64))
                         .foregroundStyle(Color.snow)
                         .contentTransition(.numericText(value: Double(viewModel.pledgeMinutes)))
                         .animation(.snappy, value: viewModel.pledgeMinutes)

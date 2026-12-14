@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LogView: View {
     @ObservedObject var viewModel: LogViewModel
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         VStack(spacing: 0) {
@@ -115,7 +116,7 @@ struct LogView: View {
                     .foregroundStyle(Color.dusk)
             }
             ForEach(0..<viewModel.leadingBlanks, id: \.self) { _ in
-                Color.clear.frame(height: 34)
+                Color.clear.frame(height: tight ? 28 : 34)
             }
             ForEach(viewModel.days) { cell in
                 dayCell(cell)
@@ -143,7 +144,7 @@ struct LogView: View {
                     .font(.studio(13, .bold))
                     .foregroundStyle(cell.isFuture ? Color.dusk.opacity(0.5) : Color.snow)
             }
-            .frame(height: 34)
+            .frame(height: tight ? 28 : 34)
         }
         .buttonStyle(PressableStyle(scale: 0.9))
         .disabled(cell.isFuture)

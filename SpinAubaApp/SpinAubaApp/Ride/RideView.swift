@@ -3,6 +3,7 @@ import SwiftUI
 struct RideView: View {
     @StateObject private var viewModel: RideViewModel
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.studioTight) private var tight
 
     init(request: RideRequest, onClose: @escaping () -> Void) {
         _viewModel = StateObject(wrappedValue: RideViewModel(request: request, onClose: onClose))
@@ -43,9 +44,9 @@ struct RideView: View {
         VStack(spacing: 0) {
             header
             ribbon
-            Spacer(minLength: 8)
+            Spacer(minLength: tight ? 0 : 8)
             readout
-            Spacer(minLength: 8)
+            Spacer(minLength: tight ? 0 : 8)
             controls
             PedalKey(pulse: viewModel.pedalPulse) {
                 viewModel.pedal()
@@ -67,7 +68,7 @@ struct RideView: View {
                     .foregroundStyle(Color.blueLift)
                     .wraps()
                 Text(viewModel.blockTitle)
-                    .font(.display(30))
+                    .font(.display(tight ? 24 : 30))
                     .foregroundStyle(Color.snow)
                     .slanted(0.1)
                     .wraps()
@@ -79,7 +80,7 @@ struct RideView: View {
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 0) {
                 Text(viewModel.remainingText)
-                    .font(.display(38))
+                    .font(.display(tight ? 28 : 38))
                     .foregroundStyle(Color.snow)
                     .monospacedDigit()
                     .contentTransition(.numericText(countsDown: true))
@@ -89,12 +90,12 @@ struct RideView: View {
                     .foregroundStyle(Color.dusk)
             }
         }
-        .padding(.top, 16)
+        .padding(.top, tight ? 8 : 16)
         .padding(.horizontal, 20)
     }
 
     private var ribbon: some View {
-        BlockRibbon(blocks: viewModel.blocks, height: 44, activeIndex: viewModel.blockIndex, progress: viewModel.blockProgress) { index in
+        BlockRibbon(blocks: viewModel.blocks, height: tight ? 32 : 44, activeIndex: viewModel.blockIndex, progress: viewModel.blockProgress) { index in
             viewModel.peek(index)
         }
         .padding(.horizontal, 20)
@@ -110,7 +111,7 @@ struct RideView: View {
                     .foregroundStyle(viewModel.zoneColor)
                     .wraps()
                 Text(viewModel.rpmText)
-                    .font(.display(132))
+                    .font(.display(tight ? 78 : 132))
                     .foregroundStyle(viewModel.zone == .inBand ? Color.zone : Color.snow)
                     .monospacedDigit()
                     .slanted(0.08)
@@ -128,7 +129,7 @@ struct RideView: View {
             Spacer(minLength: 0)
             ZoneScale(position: viewModel.scalePosition(for: viewModel.rpm), band: viewModel.bandSpan, zone: viewModel.zone, color: viewModel.zoneColor)
                 .frame(width: 56)
-                .frame(maxHeight: 330)
+                .frame(maxHeight: tight ? 168 : 330)
         }
         .padding(.horizontal, 24)
     }
@@ -158,7 +159,7 @@ struct RideView: View {
                 stopName: viewModel.stopName,
                 onDrag: { viewModel.dialMoved(angle: $0) }
             )
-            .frame(width: 168, height: 168)
+            .frame(width: tight ? 112 : 168, height: tight ? 112 : 168)
             VStack(spacing: 10) {
                 stopStepper
                 GhostButton(title: viewModel.phase == .paused ? "Resume" : "Pause", icon: .iconMoon) {

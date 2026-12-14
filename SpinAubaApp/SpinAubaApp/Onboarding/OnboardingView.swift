@@ -44,18 +44,27 @@ struct OnboardingView: View {
     }
 
     private var pager: some View {
-        TabView(selection: $viewModel.index) {
-            ForEach(viewModel.pages) { page in
-                OnboardingPageView(page: page, viewModel: viewModel)
-                    .tag(page.id)
-            }
-        }
-        .tabViewStyle(.page(indexDisplayMode: .never))
-        .animation(.spring(response: 0.5, dampingFraction: 0.85), value: viewModel.index)
+        OnboardingPageView(page: viewModel.pages[viewModel.index], viewModel: viewModel)
+            .id(viewModel.index)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
+            .gesture(
+                DragGesture(minimumDistance: 28)
+                    .onEnded { value in
+                        guard abs(value.translation.width) > abs(value.translation.height), abs(value.translation.width) > 48 else { return }
+                        withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) {
+                            if value.translation.width < 0, !viewModel.isLast {
+                                viewModel.index += 1
+                            } else if value.translation.width > 0, viewModel.index > 0 {
+                                viewModel.index -= 1
+                            }
+                        }
+                    }
+            )
     }
 
     private var footer: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 14) {
             indicator
             GlowButton(title: viewModel.primaryTitle, icon: viewModel.isLast ? .iconSpark : nil) {
                 withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) {
@@ -83,12 +92,13 @@ struct OnboardingView: View {
 private struct OnboardingPageView: View {
     let page: OnboardingViewModel.Page
     @ObservedObject var viewModel: OnboardingViewModel
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 26) {
+            VStack(spacing: tight ? 12 : 26) {
                 art
-                    .frame(height: page.art == .night ? 230 : 300)
+                    .frame(height: page.art == .night ? (tight ? 84 : 230) : (tight ? 168 : 300))
                 copy
                 if page.art == .night {
                     setup
@@ -96,10 +106,16 @@ private struct OnboardingPageView: View {
             }
             .padding(.horizontal, 24)
             .padding(.top, 12)
-            .padding(.bottom, 36)
+            .padding(.bottom, tight ? 8 : 36)
         }
         .scrollIndicators(.hidden)
-        .mask(edgeFade)
+        .mask {
+            if tight {
+                Rectangle()
+            } else {
+                edgeFade
+            }
+        }
     }
 
     private var edgeFade: some View {
@@ -128,7 +144,7 @@ private struct OnboardingPageView: View {
                 .foregroundStyle(Color.blueLift)
                 .wraps()
             Text(page.title)
-                .font(.display(44))
+                .font(.display(tight ? 32 : 44))
                 .foregroundStyle(Color.snow)
                 .multilineTextAlignment(.center)
                 .slanted(0.14)
@@ -142,7 +158,7 @@ private struct OnboardingPageView: View {
     }
 
     private var setup: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: tight ? 10 : 16) {
             SectionLabel(title: "Minutes in the band tonight")
             HStack(spacing: 8) {
                 ForEach(viewModel.pledgeOptions, id: \.self) { minutes in
@@ -190,28 +206,32 @@ private struct OnboardingPageView: View {
 }
 
 private struct FlywheelArt: View {
+    @Environment(\.studioTight) private var tight
+
     var body: some View {
         TimelineView(.animation) { context in
             let t = context.date.timeIntervalSinceReferenceDate
+            let wheel: CGFloat = tight ? 168 : 262
+            let dial: CGFloat = tight ? 146 : 230
             ZStack {
                 Circle()
-                    .fill(RadialGradient(colors: [Color.azure.opacity(0.45), .clear], center: .center, startRadius: 10, endRadius: 170))
+                    .fill(RadialGradient(colors: [Color.azure.opacity(0.45), .clear], center: .center, startRadius: 10, endRadius: wheel * 0.65))
                 Circle()
                     .trim(from: 0, to: 0.32)
-                    .stroke(LinearGradient.iris, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                    .frame(width: 262, height: 262)
+                    .stroke(LinearGradient.iris, style: StrokeStyle(lineWidth: tight ? 5 : 6, lineCap: .round))
+                    .frame(width: wheel, height: wheel)
                     .rotationEffect(.degrees(t * 90))
                 Image(.flywheelDial)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 230, height: 230)
+                    .frame(width: dial, height: dial)
                     .rotationEffect(.degrees(t * 40))
                 Image(.iconSnowflake)
                     .renderingMode(.template)
                     .resizable()
                     .frame(width: 22, height: 22)
                     .foregroundStyle(Color.snow)
-                    .offset(x: 120, y: -110)
+                    .offset(x: wheel * 0.46, y: -wheel * 0.42)
                     .rotationEffect(.degrees(sin(t) * 8))
             }
         }
@@ -219,14 +239,16 @@ private struct FlywheelArt: View {
 }
 
 private struct ZoneArt: View {
+    @Environment(\.studioTight) private var tight
+
     var body: some View {
         TimelineView(.animation) { context in
             let t = context.date.timeIntervalSinceReferenceDate
             let value = 0.5 + sin(t * 1.3) * 0.32
-            HStack(alignment: .center, spacing: 28) {
+            HStack(alignment: .center, spacing: tight ? 18 : 28) {
                 VStack(alignment: .trailing, spacing: 6) {
                     Text("\(Int(62 + value * 50))")
-                        .font(.display(96))
+                        .font(.display(tight ? 64 : 96))
                         .foregroundStyle(abs(value - 0.5) < 0.16 ? Color.zone : Color.snow)
                         .monospacedDigit()
                     Text("RPM")
@@ -257,20 +279,22 @@ private struct ZoneArt: View {
                     .offset(y: h * (1 - value) - 4)
             }
         }
-        .frame(width: 40, height: 260)
+        .frame(width: 40, height: tight ? 150 : 260)
     }
 }
 
 private struct StarsArt: View {
     @State private var appear = false
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
-        VStack(spacing: 30) {
+        VStack(spacing: tight ? 16 : 30) {
             HStack(spacing: 14) {
                 ForEach(0..<3, id: \.self) { index in
+                    let side: CGFloat = index == 1 ? (tight ? 64 : 96) : (tight ? 48 : 72)
                     Image(.starFull)
                         .resizable()
-                        .frame(width: index == 1 ? 96 : 72, height: index == 1 ? 96 : 72)
+                        .frame(width: side, height: side)
                         .shadow(color: Color.azure.opacity(0.7), radius: 18)
                         .scaleEffect(appear ? 1 : 0.2)
                         .rotationEffect(.degrees(appear ? 0 : -40))
@@ -278,7 +302,7 @@ private struct StarsArt: View {
                         .animation(.spring(response: 0.6, dampingFraction: 0.5).delay(Double(index) * 0.12), value: appear)
                 }
             }
-            BlockRibbon(blocks: Self.sample, height: 64, scores: [0.92, 0.88, 0.74, 0.95, 0.6, 0.9])
+            BlockRibbon(blocks: Self.sample, height: tight ? 44 : 64, scores: [0.92, 0.88, 0.74, 0.95, 0.6, 0.9])
                 .padding(.horizontal, 30)
         }
         .onAppear { appear = true }
@@ -297,6 +321,7 @@ private struct StarsArt: View {
 
 private struct NightArt: View {
     let days: Int
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         TimelineView(.animation) { context in
@@ -307,12 +332,12 @@ private struct NightArt: View {
                 Image(.ornament)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 150, height: 150)
+                    .frame(width: tight ? 96 : 150, height: tight ? 96 : 150)
                     .rotationEffect(.degrees(sin(t * 1.4) * 7), anchor: .top)
                     .offset(x: -58, y: -8)
                 VStack(spacing: 0) {
                     Text("\(days)")
-                        .font(.display(72))
+                        .font(.display(tight ? 48 : 72))
                         .foregroundStyle(Color.snow)
                     Text("NIGHTS")
                         .font(.studio(12, .bold))

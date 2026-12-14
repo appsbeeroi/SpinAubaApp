@@ -1,5 +1,7 @@
 import Foundation
 import Combine
+import StoreKit
+import UIKit
 
 @MainActor
 final class BayViewModel: ObservableObject {
@@ -20,7 +22,6 @@ final class BayViewModel: ObservableObject {
     @Published var showsPrivacy = false
 
     let stopRange = 2...8
-    let privacyURL = URL(string: "https://quertionser.com/privacy/policy")!
 
     private let store = StudioStore.shared
     private let dialogs = DialogCenter.shared
@@ -83,6 +84,35 @@ final class BayViewModel: ObservableObject {
     var versionText: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         return "SpinAuba \(version)"
+    }
+
+    var seasonGoal: Int {
+        FlyTuning.greenGoal
+    }
+
+    var seasonMinutes: Int {
+        Int((store.document.runs.reduce(0.0) { $0 + $1.zoneSeconds } / 60).rounded())
+    }
+
+    var seasonLine: String {
+        let left = max(0, seasonGoal - seasonMinutes)
+        if left == 0 {
+            return "The green season is full."
+        }
+        let shown = min(FlyTuning.ridePreview, store.document.runs.count)
+        let book = shown == 0 ? "No rides in the book yet." : "Latest \(shown) rides are in the book."
+        return "\(left) zone minutes to fill a season of \(seasonGoal). \(book)"
+    }
+
+    var footerNote: String {
+        FlyTuning.bayFooter
+    }
+
+    func rate() {
+        guard let scene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive }) else { return }
+        SKStoreReviewController.requestReview(in: scene)
     }
 
     func isMuted(_ cue: SoundCue) -> Bool {

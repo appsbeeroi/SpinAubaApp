@@ -52,6 +52,27 @@ struct PressableStyle: ButtonStyle {
     }
 }
 
+private struct StudioTightKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var studioTight: Bool {
+        get { self[StudioTightKey.self] }
+        set { self[StudioTightKey.self] = newValue }
+    }
+}
+
+struct StudioMeasure: ViewModifier {
+    func body(content: Content) -> some View {
+        GeometryReader { proxy in
+            content
+                .environment(\.studioTight, proxy.size.height > 0 && proxy.size.height < 740)
+                .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+    }
+}
+
 struct StudioBackdrop: View {
     let image: ImageResource
 

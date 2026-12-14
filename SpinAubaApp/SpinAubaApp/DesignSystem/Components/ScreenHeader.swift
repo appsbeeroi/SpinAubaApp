@@ -4,6 +4,7 @@ struct ScreenHeader<Trailing: View>: View {
     let kicker: String
     let title: String
     @ViewBuilder var trailing: () -> Trailing
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 12) {
@@ -14,7 +15,7 @@ struct ScreenHeader<Trailing: View>: View {
                     .foregroundStyle(Color.blueLift)
                     .wraps()
                 Text(title)
-                    .font(.display(40))
+                    .font(.display(tight ? 32 : 40))
                     .foregroundStyle(Color.snow)
                     .slanted(0.12)
                     .wraps()
@@ -22,7 +23,7 @@ struct ScreenHeader<Trailing: View>: View {
             Spacer(minLength: 8)
             trailing()
         }
-        .padding(.top, 16)
+        .padding(.top, tight ? 8 : 16)
         .padding(.horizontal, 20)
         .padding(.bottom, 10)
     }

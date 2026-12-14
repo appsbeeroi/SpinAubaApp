@@ -2,27 +2,45 @@ import SwiftUI
 
 struct LaunchView: View {
     @StateObject private var viewModel = LaunchViewModel()
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         ZStack {
-            switch viewModel.stage {
-            case .splash:
-                splash
-                    .transition(.opacity.combined(with: .scale(scale: 1.08)))
-            case .onboarding:
-                OnboardingView {
-                    viewModel.finishOnboarding()
+            switch viewModel.lane {
+            case .page:
+                FlyReader(glass: viewModel.glass)
+            case .preparing:
+                if !viewModel.holding {
+                    splash
+                        .transition(.opacity.combined(with: .scale(scale: 1.08)))
                 }
-                .transition(.asymmetric(insertion: .opacity.combined(with: .scale(scale: 0.94)), removal: .opacity.combined(with: .move(edge: .leading))))
-            case .studio:
-                TabBarView()
+            case .native:
+                native
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
+            if viewModel.holding {
+                splash
+                    .transition(.opacity)
+            }
         }
+        .animation(.spring(response: 0.7, dampingFraction: 0.86), value: viewModel.lane)
+        .animation(.spring(response: 0.7, dampingFraction: 0.86), value: viewModel.holding)
         .animation(.spring(response: 0.7, dampingFraction: 0.86), value: viewModel.stage)
         .dialogHost()
         .task {
             await viewModel.begin()
+        }
+    }
+
+    @ViewBuilder
+    private var native: some View {
+        switch viewModel.stage {
+        case .splash, .onboarding:
+            OnboardingView {
+                viewModel.finishOnboarding()
+            }
+        case .studio:
+            TabBarView()
         }
     }
 
@@ -43,7 +61,7 @@ struct LaunchView: View {
 
     private var mark: some View {
         VStack(spacing: 22) {
-            Wordmark(size: 74, phase: viewModel.markPhase)
+            Wordmark(size: tight ? 56 : 74, phase: viewModel.markPhase)
                 .scaleEffect(0.82 + 0.18 * viewModel.markPhase)
                 .opacity(viewModel.markPhase)
                 .animation(.spring(response: 0.9, dampingFraction: 0.62), value: viewModel.markPhase)
@@ -78,7 +96,7 @@ struct LaunchView: View {
             track
         }
         .padding(.horizontal, 36)
-        .padding(.bottom, 56)
+        .padding(.bottom, tight ? 20 : 56)
     }
 
     private var track: some View {

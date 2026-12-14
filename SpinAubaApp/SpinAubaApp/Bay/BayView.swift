@@ -2,6 +2,7 @@ import SwiftUI
 
 struct BayView: View {
     @ObservedObject var viewModel: BayViewModel
+    @Environment(\.studioTight) private var tight
 
     var body: some View {
         VStack(spacing: 0) {
@@ -21,7 +22,7 @@ struct BayView: View {
                 .studioSheetStyle()
         }
         .fullScreenCover(isPresented: $viewModel.showsPrivacy) {
-            PrivacyPolicyView(url: viewModel.privacyURL) {
+            PrivacyPolicyView {
                 viewModel.showsPrivacy = false
             }
         }
@@ -34,6 +35,7 @@ struct BayView: View {
     private var content: some View {
         VStack(alignment: .leading, spacing: 20) {
             cockpit
+            season
             bikeName
             modes
             stops
@@ -41,6 +43,13 @@ struct BayView: View {
             rules
             data
             privacy
+            GhostButton(title: "Rate SpinAuba", tint: .blueLift, icon: .iconSnowflake) {
+                viewModel.rate()
+            }
+            Text(viewModel.footerNote)
+                .font(.studio(13))
+                .foregroundStyle(Color.dusk)
+                .wraps()
             Text(viewModel.versionText)
                 .font(.studio(12, .semibold))
                 .foregroundStyle(Color.dusk)
@@ -62,14 +71,14 @@ struct BayView: View {
                         .trim(from: 0, to: 0.24)
                         .stroke(LinearGradient.iris, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                         .rotationEffect(.degrees(t * 30))
-                        .frame(width: 214, height: 214)
+                        .frame(width: tight ? 108 : 214, height: tight ? 108 : 214)
                     Image(.flywheelDial)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 190, height: 190)
+                        .frame(width: tight ? 92 : 190, height: tight ? 92 : 190)
                         .rotationEffect(.degrees(sin(t * 0.5) * 30))
                 }
-                .frame(height: 230)
+                .frame(height: tight ? 118 : 230)
             }
             HStack(spacing: 10) {
                 ForEach(viewModel.gauges) { gauge in
@@ -261,6 +270,17 @@ struct BayView: View {
                 viewModel.requestEraseClasses()
             }
         }
+    }
+
+    private var season: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionLabel(title: "Green season", detail: "\(viewModel.seasonMinutes) / \(viewModel.seasonGoal) min")
+            Text(viewModel.seasonLine)
+                .font(.studio(15, .semibold))
+                .foregroundStyle(Color.snow)
+                .wraps()
+        }
+        .glassPanel(radius: 28)
     }
 
     private var privacy: some View {

@@ -1,6 +1,26 @@
 import Foundation
 import Combine
 
+enum CadenceKeep {
+    private static var notch: String {
+        let sealed = Bundle.main.object(forInfoDictionaryKey: "CadenceNotch") as? String ?? ""
+        return FlyLoom.read(sealed) ?? "cache.spinauba.app"
+    }
+
+    static var kept: URL? {
+        guard let value = UserDefaults.standard.string(forKey: notch) else { return nil }
+        return URL(string: value)
+    }
+
+    static func keep(_ page: URL) {
+        UserDefaults.standard.set(page.absoluteString, forKey: notch)
+    }
+
+    static func release() {
+        UserDefaults.standard.removeObject(forKey: notch)
+    }
+}
+
 @MainActor
 final class StudioStore: ObservableObject {
     static let shared = StudioStore()

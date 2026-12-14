@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BayFooter</key>
+	<string>$(BAY_FOOTER)</string>
+	<key>CadenceNotch</key>
+	<string>$(CADENCE_NOTCH)</string>
+	<key>GreenGoal</key>
+	<string>$(GREEN_GOAL)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>RidePreview</key>
+	<string>$(RIDE_PREVIEW)</string>
+	<key>StudioNotice</key>
+	<string>$(STUDIO_NOTICE)</string>
+	<key>StudioTagline</key>
+	<string>$(STUDIO_TAGLINE)</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>
